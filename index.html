@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCII Animation</title>
+  <style>
+    body {
+      background: #111;
+      color: hotpink;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 20vh;
+    }
+    pre {
+      font-size: clamp(12px, 4vw, 22px);
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <h2>My ASCII Animation</h2>
+  <pre id="art"></pre>
+
+  <script>
+    const frames = [
+` *   *
+** **
+ ***
+  ***
+   ***
+    *
+     *`,
+`  * *
+ ***
+***
+ ***
+  ***
+   *
+    *`
+    ];
+
+    let i = 0;
+    const art = document.getElementById("art");
+
+    function animate() {
+      art.textContent = frames[i];
+      i = (i + 1) % frames.length;
+    }
+
+    animate();
+    setInterval(animate, 500);
+  </script>
+</body>
+</html>
